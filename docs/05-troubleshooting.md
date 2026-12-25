@@ -349,6 +349,24 @@ Android、macOS、TDesktop 用 `--preview` 导入，分别识别 72、42、37 �
 
 ---
 
+### 2026-12-25 TDesktop 增量发布
+
+官方英文版本为 TDesktop `v6652134`（SHA-256 `0810b8ee6304c0fbe55ab31bf4180087060e27106b36be3637f13b9c219bebc8`）；Android `v62778961`、iOS `v23484234`、macOS `v2526751` 的英文与上一轮相同，无需更新。本轮审校新增 52 个资源，原文变化 0 个，移除 0 个；按中文实际使用的复数分支计为 27 个有效词条。新增内容为聊天列表多选后的清除、删除与拉黑（`lng_dialogs_*`）、链上礼物购买与合成的等待提示（`lng_gift_buy_onchain_*`、`lng_gift_craft_*`）、频道设为私密的确认提示（`lng_manage_peer_make_private_*`）、以指定账号查看动态（`lng_stories_link_view_*`）、Mac 触控栏控件名称（`lng_mac_touchbar_*`）、WebKitGTK 安全警告（`lng_bot_webview_vulnerable_*`），以及钱包、AI 重写和省电设置的单条文案。二审修正 1 处；`normalize.py` 预演命中 0 条。使用 `upload.py` 上传，上传前导出线上包作为回滚备份，上传后等待新版本导出并逐条核验。
+
+| 平台 | 本轮审校资源（含复数） | 本轮中文有效词条 | 导入识别修改 | 实际保存 | 本轮已有且一致 | 保存后导入残留 |
+|---|---:|---:|---:|---:|---:|---:|
+| TDesktop | 52 | 27 | 64 | 27 | 0 | 37 |
+
+本轮中文有效词条全部与上传文件一致，未生效 0 条；本轮以外导出变化 0 条。残留数量与此前记录的固定残留相同，且不含本轮词条。
+
+| 平台 | 上传前版本 | 上传前导出 SHA-256 | 最终线上版本 | 最终导出 SHA-256 |
+|---|---|---|---|---|
+| TDesktop | `v6440416` | `04b20065c8676d4937b8f8b48572e1eef669d075a8ac2c588feb8d7424f195f4` | `v6680486` | `261ea3990ccbbd3a25c10c44c3e45c4535bf68992a1c943e745a6ae81a9678e7` |
+
+业务备份保存在本轮历史归档的 `online-before-upload.json`。应用链接仍为 [简体中文（精修版）](https://t.me/setlanguage/zhcn1ainbo)，实际客户端显示仍待验收。上传前后的下载原件及 `data/*/raw/` 复制件均已清理。
+
+---
+
 ## Base Language 选择
 
 **必须选 Simplified Chinese (zh-hans)，不要选 English**。原因：
