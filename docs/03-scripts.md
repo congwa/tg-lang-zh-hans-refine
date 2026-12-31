@@ -247,7 +247,7 @@ python3 scripts/normalize.py ios --apply      # 真改, 自动创建 .bak
 
 **输出**：
 - `work/<p>/normalize-report.md` — Markdown diff 报告（全量 diff）
-- `--apply` 时会在被改动的 `translated.json` 同目录创建 `.json.bak`（首次）
+- `--apply` 时会在被改动的 `translated.json` 同目录创建 `.json.bak`，每次改写前更新
 
 **回滚**：
 ```bash

@@ -331,10 +331,10 @@ iOS、macOS 与 TDesktop 的格式见本文档开头的 `.strings` 定义；Andr
 
 ## `.bak` 备份
 
-**产自**：`normalize.py --apply`
+**产自**：`normalize.py --apply`、`merge_parts.py`
 **命名**：`translated.json.bak`
 
-仅在 normalize 首次 apply 时创建（后续 apply 不覆盖已有 `.bak`），内容是 normalize 前的原文。
+两个脚本改写 `translated.json` 前都会更新它。`normalize.py --apply` 有改动时，内容是本次 normalize 前的原文；没有命中规则时不改写文件，也不更新备份。
 
 **回滚**：
 ```bash

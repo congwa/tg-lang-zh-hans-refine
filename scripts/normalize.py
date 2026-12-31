@@ -83,9 +83,8 @@ def main(platform: str, apply: bool) -> None:
         if file_changed:
             per_file_changes[part_file.name] = file_changed
         if apply and file_changed:
-            bak = part_file.with_suffix(".json.bak")
-            if not bak.exists():
-                shutil.copy2(part_file, bak)
+            # merge_parts.py 重新合并时也写入 .bak, 每次改写前都要更新, 否则回滚会得到上一次合并的旧译文
+            shutil.copy2(part_file, part_file.with_suffix(".json.bak"))
             part_file.write_text(
                 json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True),
                 encoding="utf-8",
@@ -129,9 +128,9 @@ def main(platform: str, apply: bool) -> None:
     for rule, n in sorted(rule_totals.items(), key=lambda x: -x[1]):
         print(f"  {rule:20s} {n} 次")
     print(f"\n详细 diff → {report.relative_to(dirs['raw'].parent.parent.parent)}")
-    if apply:
+    if apply and per_file_changes:
         print("原文件已备份为 .bak, 若要回滚: mv file.json.bak file.json")
-    else:
+    elif not apply:
         print("若要真改, 加 --apply 重跑")
 
 
