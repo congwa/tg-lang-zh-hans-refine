@@ -3,6 +3,7 @@
 用法:
     python3 scripts/split_strings.py macos --chunk 500
     # 产物: dist/macos/splits/part01.strings ... partNN.strings
+    # 只含 build_strings.py 上传文件中的条目, 不含中文不用的复数分支
 
 二分建议:
     1. 依次上传每份平台资源（安卓 XML，其他平台 .strings）→ Import phrases → Edit Phrases
@@ -18,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _common import ROOT, PLATFORMS, platform_dirs, dump_resource, resource_suffix
+from build_strings import upload_entries
 
 
 def main() -> None:
@@ -33,7 +35,8 @@ def main() -> None:
         raise SystemExit(f"missing: {src_path}")
 
     tr = json.loads(src_path.read_text(encoding="utf-8"))
-    data = {k: v["final"] for k, v in tr.items()}
+    # 分片用于上传, 与上传文件使用同一过滤规则, 否则导入会清空已启用分支的线上译文
+    data = upload_entries({k: v["final"] for k, v in tr.items()}, args.platform)
 
     out_dir = dirs["dist"] / "splits"
     out_dir.mkdir(parents=True, exist_ok=True)

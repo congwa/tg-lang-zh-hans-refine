@@ -20,7 +20,7 @@
 
 ### 上传文件只保留中文使用的复数分支
 
-完整成品 `dist/<platform>/zh-Hans-custom.strings` 保留官方英文的全部复数分支，网站上的简中语言包每个复数词条只启用一个分支：Android 与 macOS 为 `_other`，iOS 为 `_any`，TDesktop 为 `#other`。`build_strings.py` 每次打包时同时生成 `zh-Hans-custom.upload.strings`（安卓为 `.upload.xml`），删除中文不用的分支，macOS 另外省略无后缀的 `Star.Auction.Preview.TopBidders`。上传时只选这份文件，删除规则见 [`build_strings.py`](03-scripts.md#build_stringspy)。
+完整成品 `dist/<platform>/zh-Hans-custom.strings` 保留官方英文的全部复数分支，网站上的简中语言包每个复数词条只启用一个分支：Android 与 macOS 为 `_other`，iOS 为 `_any`，TDesktop 为 `#other`。`build_strings.py` 每次打包时同时生成 `zh-Hans-custom.upload.strings`（安卓为 `.upload.xml`），删除中文不用的分支，macOS 另外省略无后缀的 `Star.Auction.Preview.TopBidders`。上传时只选这份文件，删除规则见 [`build_strings.py`](03-scripts.md#build_stringspy)。用 `split_strings.py` 切分上传、定位拒收的 key 时，分片使用同一规则过滤。
 
 2026-11-15 直接导入完整成品时，Android 预览识别 881 条修改，iOS 识别 1,175 条。多出的约 700 条都是中文使用的复数分支：左侧为线上精修译文，右侧为 `<no value>`，提交会清空这些译文。用 Android 单个词条测试，只含 `ChatsSelected_other` 的文件提示 `All phrases are synchronized`；含全部六个分支的文件显示 `other` 变为 `<no value>`。改用过滤后的文件后，Android、iOS 分别识别 170、456 条，均为预期修改。预览出现大量 `<no value>` 时，取消 **EDIT ALL** 确认框，先检查上传文件的复数分支。
 
